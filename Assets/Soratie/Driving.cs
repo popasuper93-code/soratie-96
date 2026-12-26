@@ -92,7 +92,7 @@ public partial class Game
         noticeTime-=dt;
         if(mouse==null||kb==null)return;
         if(serviceMode){CalibrationInput();return;}
-        var delta=Time.frameCount<=steadyFrame||Cursor.lockState!=CursorLockMode.Locked?Vector2.zero:mouse.delta.ReadValue();
+        var delta=Time.frameCount<=steadyFrame||(!Application.isMobilePlatform&&Cursor.lockState!=CursorLockMode.Locked)?Vector2.zero:mouse.delta.ReadValue();
         if(Cursor.lockState!=CursorLockMode.Locked && mouse.leftButton.wasPressedThisFrame)Lock(true);
         float sens=lookSpeed*(rangefinder&&viewing?Min(1,32f/barrels[objective]):Held(Key.LeftAlt)?.45f:1);
         yaw+=Clamp(delta.x*sens,-73,73);
