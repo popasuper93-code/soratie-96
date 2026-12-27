@@ -14,7 +14,7 @@ public partial class Game{
         public float stamp=-1,sunHour=-10,wet=-5;
         public int ticket=-1;
         public void Start(Vector3 focus,float hour,float overcast){
-            if(ticket!=-1)return;
+            if(ticket!=-1||Game.Lite&&stamp>=0)return;
             camera.transform.position=focus;
             sunHour=hour;wet=overcast;
             ticket=camera.RenderProbe();

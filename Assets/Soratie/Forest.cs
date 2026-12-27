@@ -27,9 +27,11 @@ public partial class Game
         }
         readonly Matrix4x4[] scratch=new Matrix4x4[500];
         public void Submit(){
-            for(int begin=0;begin<instances.Count;begin+=500){
-                int n=Min(500,instances.Count-begin);
-                instances.CopyTo(begin,scratch,0,n);
+            // на телефоне мелкая растительность без теней рисуется через одну
+            int step=Game.Lite&&draw.shadowCastingMode==ShadowCastingMode.Off?2:1;
+            for(int begin=0;begin<instances.Count;begin+=500*step){
+                int n=0;
+                for(int i=begin;n<500&&i<instances.Count;i+=step)scratch[n++]=instances[i];
                 Graphics.RenderMeshInstanced(draw,mesh,0,scratch,n);
             }
         }

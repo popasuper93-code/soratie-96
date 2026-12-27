@@ -177,7 +177,7 @@ public partial class Game{
         float sign=fieldV>=0?1:-1;
         bool forward=onTractor&&Held(Key.W);
         bool reverse=onTractor&&Held(Key.S);
-        float aim=onTractor?(Held(Key.D)?1:0)-(Held(Key.A)?1:0):0;
+        float aim=onTractor?Clamp((Held(Key.D)?1:0)-(Held(Key.A)?1:0)+TouchSteer,-1,1):0;
         fieldSteer=MoveTowards(fieldSteer,aim,(aim==0?2.46f:1.832f)*dt);
         float v=Abs(fieldV);
         float angle=fieldSteer*Lerp(37,16,Clamp01(v/11));
